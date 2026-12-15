@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hintergrunddownloads",
+    "description": "Zeigt HTTP-Hintergrunddownloads und deren Fortschritt in Echtzeit in der Seitenleiste. Über die Schaltfläche „Downloads“ neben den Einstellungen sind aktive und beendete Aufgaben sichtbar. Der Agent kann Downloads mit dem Tool download_seek starten, auflisten und abbrechen. Dateien werden im konfigurierten Downloadordner gespeichert; beim Deaktivieren des Plugins oder beim normalen Beenden des Hosts werden laufende Übertragungen gestoppt und unvollständige temporäre Dateien entfernt."
+  }
+}

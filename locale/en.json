@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Background downloads",
+    "description": "Shows background HTTP downloads and live progress in the sidebar. Open the Downloads button beside Settings to see active and finished tasks. The agent can start, list, and cancel downloads with the download_seek tool. Files are saved to the configured download folder; active transfers stop and partial files are removed when the plugin is disabled or the Host exits normally."
+  }
+}

@@ -1,0 +1,7 @@
+- insert:
+    - id: download-seek
+      name: '@local/download-seek'
+      config:
+        maxConcurrent: 3
+        historyLimit: 20
+        stallTimeoutMs: 120000

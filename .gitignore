@@ -1,0 +1,13 @@
+# Local verification artifacts (screenshots, logs)
+verification/
+
+# Dependencies and npm pack output
+node_modules/
+*.tgz
+npm-debug.log*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

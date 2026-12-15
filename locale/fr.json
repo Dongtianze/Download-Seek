@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Téléchargements en arrière-plan",
+    "description": "Affiche les téléchargements HTTP en arrière-plan et leur progression en direct dans la barre latérale. Ouvrez le bouton Téléchargements à côté de Paramètres pour voir les tâches en cours et terminées. L’agent peut démarrer, lister et annuler des téléchargements avec l’outil download_seek. Les fichiers sont enregistrés dans le dossier configuré ; lorsque le plugin est désactivé ou que le Host s’arrête normalement, les transferts en cours s’arrêtent et les fichiers temporaires incomplets sont supprimés."
+  }
+}

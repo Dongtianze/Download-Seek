@@ -1,0 +1,64 @@
+{
+  "name": "@local/download-seek",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shows background HTTP downloads with live progress in the DeepSeek Harness sidebar and lets the agent manage them.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dongtianze",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dongtianze/Download-Seek.git"
+  },
+  "homepage": "https://github.com/Dongtianze/Download-Seek#readme",
+  "bugs": {
+    "url": "https://github.com/Dongtianze/Download-Seek/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "download",
+    "downloads",
+    "background-downloads",
+    "download-manager"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "^3.20.0"
+  },
+  "scripts": {
+    "test": "node --test test/download-manager.test.mjs test/api.test.mjs test/locale.test.mjs"
+  }
+}

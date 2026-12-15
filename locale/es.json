@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Descargas en segundo plano",
+    "description": "Muestra descargas HTTP en segundo plano y su progreso en vivo en la barra lateral. Abre el botón Descargas junto a Ajustes para ver las tareas activas y finalizadas. El agente puede iniciar, listar y cancelar descargas con la herramienta download_seek. Los archivos se guardan en la carpeta configurada; al desactivar el plugin o cerrar el Host normalmente, las transferencias activas se detienen y los archivos temporales incompletos se eliminan."
+  }
+}
