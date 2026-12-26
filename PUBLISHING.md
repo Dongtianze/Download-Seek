@@ -1,6 +1,6 @@
 # 发布指南
 
-本仓库（<https://github.com/Dongtianze/Download-Seek>）中的包当前使用本地开发身份 `@local/download-seek`，`private: true`，尚未发布到 npm。以下是社区发布路径和准备工作。
+本仓库（<https://github.com/Dongtianze/Download-Seek>）对应 npm 包 `dsh-download-seek`。以下是社区发布路径和维护者发布步骤。
 
 ## 平台选择
 

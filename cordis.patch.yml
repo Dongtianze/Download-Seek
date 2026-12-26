@@ -1,6 +1,6 @@
 - insert:
     - id: download-seek
-      name: '@local/download-seek'
+      name: 'dsh-download-seek'
       config:
         maxConcurrent: 3
         historyLimit: 20

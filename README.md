@@ -4,7 +4,7 @@
 
 在 DeepSeek Harness 侧栏里查看后台 HTTP(S) 下载任务与实时进度，并让 agent 通过 `download_seek` 工具开始、查看和取消下载。
 
-源码仓库：<https://github.com/Dongtianze/Download-Seek>。插件包名：`@local/download-seek`。运行版本：DSH `0.3.0-rc.2`。
+源码仓库：<https://github.com/Dongtianze/Download-Seek>。npm 包名：`dsh-download-seek`。运行版本：DSH `0.3.0-rc.2`。
 
 界面与插件信息跟随 DSH 语言设置，支持简体中文、English、日本語、Español、Français、Deutsch、Русский、Português。
 
@@ -17,6 +17,16 @@
 - 任务只保存在当前 DSH Host 进程内，刷新页面或切换会话不受影响。
 - Host 侧使用 Node 原生 `fetch` 流式写入磁盘，限制并发数，检测长时间无数据，并在失败、取消或卸载时清理 `.part` 临时文件。
 - 提供 owner-only 的 Host HTTP API 给浏览器半边使用；路由与 `/api` 分开，走 DSH 的正常登录与来源校验。
+
+## 安装
+
+在 DSH 0.3.x 中从 npm 安装（验证版本为 DSH `0.3.0-rc.2`）：
+
+```sh
+dsh plugin --profile <profile> add dsh-download-seek
+```
+
+也可以使用 DSH 的插件管理界面添加 npm 包 `dsh-download-seek`。发布初期如果默认解析不到最新版本，请显式指定版本，例如 `dsh-download-seek@0.1.0`。
 
 ## 使用方式
 
@@ -47,7 +57,7 @@
 
 ```yaml
 - id: download-seek
-  name: '@local/download-seek'
+  name: 'dsh-download-seek'
   config:
     downloadDir: 'D:\Downloads'
     maxConcurrent: 3

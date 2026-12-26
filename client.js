@@ -7,7 +7,7 @@
  * works in the served Web app and in shells with a mounted transport.
  */
 window.__ModuleLoader__.load({
-  id: '@local/download-seek',
+  id: 'dsh-download-seek',
   factory(require) {
     const React = require('react');
     const h = React.createElement;

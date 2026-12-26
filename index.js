@@ -7,7 +7,7 @@ import { defineTool } from '@deepseek-ai/dsh-tools';
 import { API_PREFIX, createApiHandler } from './lib/api.js';
 import { DownloadManager, defaultDownloadDir } from './lib/download-manager.js';
 
-export const name = '@local/download-seek';
+export const name = 'dsh-download-seek';
 export const inject = ['tools'];
 
 export const Config = z.object({

@@ -1,7 +1,10 @@
 {
-  "name": "@local/download-seek",
+  "name": "dsh-download-seek",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Shows background HTTP downloads with live progress in the DeepSeek Harness sidebar and lets the agent manage them.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
