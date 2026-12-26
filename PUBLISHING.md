@@ -1,6 +1,6 @@
 # 发布指南
 
-本仓库（<https://github.com/Dongtianze/Download-Seek>）对应 npm 包 `dsh-download-seek`。以下是社区发布路径和维护者发布步骤。
+本仓库（<https://github.com/Dongtianze/Download-Seek>）对应 npm 包 `dsh-download-seek`，当前版本 `0.1.0`，许可证为 MITNC-1.1。
 
 ## 平台选择
 
@@ -23,25 +23,42 @@ DSH 0.3 没有第一方官方插件市场；插件页的 **发现（Discover）*
 - dsh.works 自动注册表：<https://github.com/dshworks/awesome-dsh-plugins>
 - DeepSeek Plugin Store：<https://github.com/Ericwong5021/deepseek-plugin-store>
 
-## 发布前还需要准备
+## npm 发布
 
-- 一个已登录本机的 npm 账号（`npm login`）。
-- 仓库已创建并公开；awesome-dsh-plugin 要求提交时仓库至少存在 1 天。
-- 建议的公开包名 `dsh-download-seek`（2026-12-15 查询时 npm 公共 registry 上未被占用），并在发布前把包身份从 `@local/download-seek` 改过去。
-- `package.json` 中的 `repository` 必须与公开仓库地址一致。
+npm 现在要求发布操作满足以下任一条件：
 
-## 建议的发布步骤
+- 账号已启用 2FA，并且在本机交互执行 `npm publish` 时输入一次性验证码；
+- 使用启用了 “Bypass 2FA for automation” 的 Granular Access Token 进行非交互发布。
 
-1. 本仓库已公开：<https://github.com/Dongtianze/Download-Seek>；提交 awesome-dsh-plugin 前确认仓库已存在至少 1 天，这是该列表的硬门槛。
-2. 把仓库的 `dsh-plugin` topic 加上；描述里写清“后台 HTTP(S) 下载 + 侧栏实时进度”。
-3. 修改 `package.json`：
-   - `name` 改为 `dsh-download-seek`（并同步修改 `index.js`、`client.js`、`cordis.patch.yml` 中的身份）；
-   - `private` 改为 `false`；
-   - 确认 `repository`（URL 必须指回公开仓库）、`homepage`、`bugs` 和 `author`；
-   - 版本保持首个公开版本（建议 `0.1.0`，本次发布前可再确认）。
-4. `npm login` 后执行 `npm pack --dry-run` 检查 `files` 清单，再执行 `npm publish --access public`。
-5. 用 `npm view dsh-download-seek@0.1.0 dist.tarball` 确认 tarball 可下载，并在干净 profile 里安装测试；社区实测新包首次发布后 tarball 可能有几分钟延迟，pnpm 也可能暂不解析发布不足 24 小时的版本，此时请显式带版本号安装。
-6. 向 awesome-dsh-plugin 提交一个 PR，只新增一个 `data/plugins/<owner>__<repo>.yml` 文件：
+不要把 token 或验证码写进仓库。使用交互式 2FA 时，先在本机登录：
+
+```powershell
+npm login
+npm whoami
+```
+
+然后在仓库根目录执行：
+
+```powershell
+node --test test/download-manager.test.mjs test/api.test.mjs test/locale.test.mjs
+npm pack --dry-run
+npm publish --access public
+```
+
+如果 npm 要求一次性验证码，按提示输入。发布后验证：
+
+```powershell
+npm view dsh-download-seek@0.1.0 dist.tarball
+npm view dsh-download-seek dist-tags.latest
+```
+
+社区实测新包首次发布后 tarball 可能有短暂延迟；在全新 profile 中安装验证时，如果默认解析不到最新版本，请显式带版本号。
+
+## 上架 awesome-dsh-plugin
+
+1. 确认仓库已公开并已推送 npm 发布对应的提交；仓库需要至少存在 1 天，再提交 PR。
+2. 给仓库添加 `dsh-plugin` topic，并写好仓库描述。
+3. 向 awesome-dsh-plugin 提交 PR，只新增一个 `data/plugins/<owner>__<repo>.yml` 文件：
 
 ```yaml
 url: https://github.com/Dongtianze/Download-Seek
@@ -53,8 +70,11 @@ description:
 ```
 
    icon 与截图是可选项；awesome-dsh-plugin 只接受 GitHub 托管的位图作为图标，并支持仓库根目录的 `screenshots.json` 声明截图。
-7. 把仓库提交到该表单：<https://github.com/Ericwong5021/deepseek-plugin-store/issues/new?template=plugin-submission.yml>。
-8. 安装自己的发布版本验证：`dsh plugin --profile <profile> add dsh-download-seek@0.1.0`，并确认 Discover 里能看到版本和 engines 兼容状态。
+
+## 其他上架渠道
+
+- 给仓库添加 `dsh-plugin` topic、发布 npm 后，dsh.works 会自动发现；必要时在 <https://github.com/dshworks/awesome-dsh-plugins> 提 issue。
+- 通过表单提交到 DeepSeek Plugin Store：<https://github.com/Ericwong5021/deepseek-plugin-store/issues/new?template=plugin-submission.yml>。
 
 ## 发布前检查
 
