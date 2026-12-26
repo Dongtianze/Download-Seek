@@ -4,7 +4,7 @@
   "private": true,
   "description": "Shows background HTTP downloads with live progress in the DeepSeek Harness sidebar and lets the agent manage them.",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Dongtianze",
   "repository": {
     "type": "git",

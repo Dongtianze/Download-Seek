@@ -65,4 +65,4 @@ node --test test/download-manager.test.mjs test/api.test.mjs test/locale.test.mj
 npm pack --dry-run
 ```
 
-建议发布前确认：`package.json` 的 `repository` 与目标 GitHub 仓库一致，`engines.dsh` 与当前验证版本一致，locale 文件和 `icon.svg` 都在 tarball 里，README 中有安装与使用说明。
+建议发布前确认：`package.json` 的 `repository` 与目标 GitHub 仓库一致，`engines.dsh` 与当前验证版本一致，locale 文件和 `icon.svg` 都在 tarball 里，README 中有安装与使用说明。许可证为自定义的 MITNC-1.1，因此 `package.json` 使用 `"license": "SEE LICENSE IN LICENSE"`。

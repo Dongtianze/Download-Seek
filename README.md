@@ -1,6 +1,6 @@
 # DownloadSeek — DSH 后台下载插件
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
 在 DeepSeek Harness 侧栏里查看后台 HTTP(S) 下载任务与实时进度，并让 agent 通过 `download_seek` 工具开始、查看和取消下载。
 
@@ -90,8 +90,10 @@ node --test test/download-manager.test.mjs test/api.test.mjs test/locale.test.mj
 | `locale/*.json` | 8 种语言下插件管理页显示的标题和说明 |
 | `cordis.patch.yml` | Bundle 插入的 Host 行与默认配置 |
 
-图标为本插件原创绘制，使用 MIT 许可（见 `LICENSE`）。
+图标为本插件原创绘制，随项目以 MITNC-1.1 许可提供（见 `LICENSE`）。
 
-## 开源协议
+## 许可协议
 
-本项目以 MIT 协议开源，版权归 Dongtianze 所有，详见 [LICENSE](LICENSE)。
+本项目采用 **MIT + No Capture License（MITNC-1.1）**，SPDX 标识符为 `LicenseRef-MITNC-1.1`，版权归 Dongtianze 所有。完整条款见 [LICENSE](LICENSE)，上游协议见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
+
+MITNC-1.1 是 MIT 的修改版，包含针对特定 AI 实验室（Excluded Party）的使用排除与 AI 训练保留条款，因此属于 **source-available**，不是 OSI 认可的开源许可证；GitHub 等平台会将其识别为 `Other`。它并非“禁止商业使用”的许可证：除被排除的主体外，商业使用、再分发和销售仍然允许。采用本协议前建议自行阅读完整条款；如用于商业产品或需要不同的授权安排，请咨询专业法律意见。
